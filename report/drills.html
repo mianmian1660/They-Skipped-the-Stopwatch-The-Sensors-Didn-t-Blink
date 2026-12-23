@@ -1,0 +1,137 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>体测轨迹室 · NFL Combine</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f8;color:#122d44;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;--ink:#102e45;--blue:#1958bd;--green:#087361;--line:#d9e2e9;--muted:#536a7e;font-variant-numeric:tabular-nums}
+header{background:var(--ink);color:#fff}header>div,main{max-width:1480px;margin:auto;padding:0 3.3vw}.row,header>div,nav button,.tools,.key,.picks,.clock,.legend{display:flex;align-items:center;gap:12px}header>div,.row,nav button,.clock{justify-content:space-between}header>div{height:64px}header strong{font-size:18px}a{color:var(--blue);text-decoration:none}header a{color:white}a:hover{text-decoration:underline}main{display:grid;grid-template-columns:224px minmax(0,1fr);gap:32px;padding-block:28px}h1,h2,p{margin:0}h1{font-size:28px;line-height:1.35;letter-spacing:-.6px}h2{font-size:17px}button,select,input{font:inherit;color:inherit;accent-color:var(--blue)}button,select{background:white;border:1px solid #cbd7e1;border-radius:8px;min-height:38px;padding:6px 12px;cursor:pointer;max-width:100%}button:hover,select:hover{border-color:var(--blue)}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #eda934;outline-offset:2px}nav button{background:transparent;border:1px solid transparent;text-align:left;width:100%;padding:12px 10px;font-weight:600;gap:6px}nav button span{flex:1}nav button small{font-weight:400;font-size:12px}nav button[aria-pressed=true]{background:#dbebfa;color:#134d99}nav svg{width:40px;height:30px}aside>p{margin:2px 0 16px}aside>h2,aside>p{padding-left:9px}aside{min-width:0}small,.sub,footer{color:var(--muted);font-size:13px}aside .note{margin-top:20px;border-top:1px solid var(--line);padding-top:17px}.note p{margin:7px 0 10px;color:var(--muted);font-size:14px}article{min-width:0}.picks{margin:14px 0;gap:10px}.picks label{display:block;min-width:0;flex:1;font-size:13px;color:var(--muted)}.picks label:first-child{flex:1.2}.picks select{width:100%;margin-top:4px;color:var(--ink);font-size:14px}.picks button{align-self:end}.sub{overflow-wrap:anywhere}#tips{font-size:16px;line-height:1.7;max-width:58em;margin:8px 0}#role{font-size:14px;color:var(--green);font-weight:600;margin-bottom:3px}.viewer{background:white;overflow:hidden;border-radius:14px;border:1px solid #d4dfe7;box-shadow:0 8px 24px #14375008}
+#board{position:relative;background:#06594b;color:#fff}#field{width:100%;height:clamp(296px,37vh,465px);display:block}#stats{position:absolute;top:13px;left:18px;font-size:14px;pointer-events:none}#stats strong{font-size:24px;margin-right:6px}.legend{position:absolute;right:18px;top:17px;font-size:13px;gap:15px}.legend label{display:flex;align-items:center;gap:5px}.legend input{width:15px;height:15px;accent-color:#ffdc75}.info{padding:14px 21px 16px}.tools,.clock,.key{flex-wrap:wrap}.clock{gap:8px}.tools{gap:6px}.tools button{font-weight:600;min-width:42px}#play{background:#1756b4;border-color:#1756b4;color:#fff;width:96px}#timer{font-size:20px;font-weight:650}#timer small{font-weight:400}#chart{width:100%;height:90px;display:block;cursor:crosshair;touch-action:none}#seek{display:block;width:100%;margin:0;padding:0;height:24px;cursor:ew-resize}#hint{color:#0b695d;font-weight:600;font-size:14px}.controls{margin-top:12px}.measure{margin:16px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 4px}.measure strong{display:block;font-size:19px}.measure span{color:var(--muted);font-size:13px}details{border-top:1px solid #d2dfe7;padding:12px 0}summary{font-weight:600;color:var(--blue);cursor:pointer}details p,footer{margin:10px 0;overflow-wrap:anywhere}code{font-size:13px;color:#14599f}table{border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{padding:7px 13px;border-bottom:1px solid var(--line);text-align:left}#raw{overflow:auto}.tag{background:#dceee8;padding:3px 10px;color:#076555;font-weight:600;font-size:13px;border-radius:6px;white-space:nowrap}#motion{max-width:100%;font-size:14px;color:var(--muted)}[hidden]{display:none!important}.mobile{display:none}.key{font-size:13px}.key label{display:flex;align-items:center}#readout{font-size:13px;color:var(--muted);padding-top:6px}
+@media(max-width:1000px){main{grid-template-columns:1fr;gap:16px}.mobile{display:block}nav,aside .note,aside>p,aside>h2{display:none}#category{width:100%}#field{height:350px}}
+@media(max-width:630px){header>div{height:54px}header strong{font-size:16px}main{padding-block:14px;gap:12px}.picks{display:grid;grid-template-columns:1fr auto;margin:8px 0 12px;gap:6px}.picks label:first-child{grid-column:1/-1}.picks select{margin:0}.picks button{font-size:14px}h1{font-size:23px}#tips{font-size:14px}.info{padding:10px 12px}#stats{top:6px;left:10px;font-size:11px}#stats strong{font-size:18px}.legend{right:8px;top:9px;font-size:11px;gap:6px}#field{height:310px}.clock{display:grid;grid-template-columns:1fr auto}#timer{font-size:17px}.tools{grid-column:1/-1;grid-row:2}.key{gap:5px}.measure{grid-template-columns:1fr 1fr}.row{flex-wrap:wrap;gap:6px}.tag{font-size:12px}#chart{height:80px}#motion{font-size:12px}.sub{font-size:12px}#role{font-size:13px}}
+</style></head><body>
+<header><div><strong>🏈　NFL 体测轨迹室</strong><a href="03_Game.html">比赛回合</a><a href="01_EDA.html">数据入门</a></div></header>
+<main><aside><h2>选择测试</h2><p class="sub">9 大类 · 6,310 次尝试</p><nav id="nav"></nav><select id="category" class="mobile" aria-label="测试类型"></select><div class="note"><b>第一次看？</b><p>先看折返跑，盯住球员掉头的瞬间。再换三锥绕桩，看直角转弯和绕弯有什么不同。</p><p>小图是每一类中一个动作的实测路线，比例尺不同。</p><a href="#methods">怎么看这张图？</a></div></aside>
+<article><div id="role"></div><div class="row"><h1 id="title"></h1><span class="tag" id="total"></span></div><p id="tips"></p><div class="sub" id="id"></div>
+<div class="picks"><label>具体动作<select id="drill"></select></label><label>实测记录<select id="attempt"></select></label><button id="next">换一次</button></div>
+<div class="viewer"><div id="board"><canvas id="field" aria-label="球场俯视图，金色轨迹为已跑过的路线"></canvas><div id="stats"><strong id="speed"></strong>码/秒</div><div class="legend"><label><input type="checkbox" id="future" checked>完整路径</label><label id="ballBox"><input type="checkbox" id="ball" checked>球的位置</label></div></div>
+<div class="info"><div class="clock"><div class="tools"><button id="play">▶ 播放</button><button id="prev" title="上一帧，左方向键" aria-label="上一帧">− 帧</button><button id="plus" title="下一帧，右方向键" aria-label="下一帧">+ 帧</button><button id="reset" title="回到起点">↺ 归零</button></div><span id="timer"></span><div class="key"><select id="rate" aria-label="播放速度"><option value=".25">0.25 倍</option><option value=".5" selected>0.5 倍</option><option value="1">1 倍</option><option value="2">2 倍</option></select><label><input type="checkbox" id="loop">循环</label></div></div>
+<div class="row controls"><span id="hint">速度变化 · 拖动曲线或下方滑块</span><span id="peak" class="sub"></span></div><canvas id="chart" aria-label="球员速度随时间变化，横轴为秒"></canvas><input id="seek" type="range" min="0" step="1" value="0" aria-label="逐帧时间轴"><div class="row sub"><span>0 秒</span><span id="frame"></span><span id="end"></span></div><div id="readout"></div></div></div>
+<div class="measure"><div><span>已跑路径长度</span><strong id="length"></strong></div><div><span>距起点直线距离</span><strong id="dist"></strong></div><div><span>当前位置（x, y）</span><strong id="pos"></strong></div><div><span>当前加速度 a</span><strong id="acc"></strong></div></div>
+<details><summary>对照当前帧的 CSV 记录</summary><p id="event"></p><div id="raw"></div><p>单位为码、秒和度。dir 是移动方向，不能据此判断身体朝向。球与人使用同一个 event_id，按时间戳匹配。</p></details>
+<details id="methods"><summary>怎么看路径？哪些信息无法从数据中得知？</summary><p>俯视图保持原始 x 向右、y 向上，横纵等比例。每次切换先显示约 42% 处的预览，点击从头播放，或拖到任意帧继续。每次尝试自动缩放，左下角给出比例尺。金线为已经走过的轨迹，浅色虚线是这次记录的完整路线，圆点是球员。白色小标记间隔 1 秒，越密表示移动越慢。重走同一路段时，线会重叠。</p><p>以首帧为 0 秒，帧间隔 0.1 秒。起点与终点指记录的首尾，不一定是正式计时点。路径长度按相邻坐标间的直线距离累加。球的位置仅在有 BALL 记录的时段显示，它不代表接球成功。</p><p>这些是实际运动轨迹，场地网格仅用于估算距离。数据中没有锥桶、教练指令、身体姿态或器械坐标。专项动作的中文提示用于理解动作名称和观察路线，不代表官方评分标准。部分动作有不同英文拼写，按原始名称分别列出。</p><p>数据来自 <a href="https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/data">Kaggle 比赛数据</a>。规则参考 NFL 的 <a href="https://www.nfl.com/news/what-does-the-combine-data-mean-depends-on-your-position-09000d5d80ecd9a3">折返跑说明</a> 和 <a href="https://www.nfl.com/news/how-to-master-the-three-cone-drill-0ap2000000326899">三锥绕桩说明</a>。</p></details>
+<footer>combine_tracking.csv　·　431,094 帧球员记录，32,095 帧球记录。按测试类型和动作原名分为 62 组。空格播放或暂停，方向键逐帧查看。</footer></article></main>
+<script>
+const all=__EVENTS__;
+const types=[
+['SHORT_SHUTTLE','短距离折返跑','通用体测 · 急停与重新起跑'],
+['THREE_CONE_DRILL','三锥绕桩','通用体测 · 直角转弯和绕行'],
+['FORTY_YARD_DASH','40 码冲刺','通用体测 · 从起步到高速跑'],
+['SKILL_DRILLS_WR','外接手 WR','外接手要摆脱防守，跑到能接传球的位置。','POST_CORNER_ROUTE_RIGHT'],
+['SKILL_DRILLS_TE','近端锋 TE','近端锋既要接球，也要为队友阻挡对手。','HOOK_ROUTE_RIGHT'],
+['SKILL_DRILLS_DB','防守后卫 DB','防守后卫要跟住接球手，及时改变移动方向。','W_DRILL'],
+['SKILL_DRILLS_DL','防守锋线 DL','防守锋线要绕过或突破阻挡，接近持球人。','RUN_THE_HOOP_DRILL'],
+['SKILL_DRILLS_OL','进攻锋线 OL','进攻锋线要保护传球者，也要移动到新的阻挡位置。','PASS_PRO_MIRROR_DRILL'],
+['SKILL_DRILLS_LB','线卫 LB','线卫需要在防跑、冲向传球者和防传球之间切换。','SHUFFLE_SPRINT_AND_COD_DRILL']];
+const tips={
+SHORT_SHUTTLE:['短距离折返跑','从中间向一侧跑 5 码，掉头跑 10 码，再折返 5 码回到中间。拖到速度曲线的两个低谷，看看球员在哪里刹车。'],
+THREE_CONE_DRILL:['三锥绕桩','三个锥桶摆成 L 形。先跑 5 码再原路折返，然后绕过第二个锥桶，绕第三个桶转回来，经过第二个桶回到起点。看同一段路被跑过几次。'],
+FORTY_YARD_DASH:['40 码直线冲刺','从静止起步，直线跑过 40 码（约 36.6 米）。看前一秒和最后一秒各跑了多远，留意速度何时开始趋于平稳。'],
+BACK_PEDAL_AND_90_DEGREE_BREAK_TO_BALL:['后退后直角切向球','先后退，再向侧面切出。找一找接近直角的转折，观察转向前后速度的变化。'],
+BACK_PEDAL_AND_TRANSITION_45_DEGREE_REACTION:['后退后斜向切出','从后退移动转成斜向追赶。看起初的直线在哪一帧开始偏转。'],
+BOX_DRILL:['方框移动','沿方框的不同边移动，练习在几种方向间切换。留意四角附近的减速。'],
+GAUNTLET_DRILL:['横穿球场连续接球','横穿场地，途中要连续应对来自不同方向的传球。看轨迹能否保持直线。此项目没有球的跟踪记录。'],
+LINE:['沿线移动','观察球员沿主要方向移动时，有没有明显偏离直线。原始标签为 LINE。'],
+LINE_DRILL:['直线脚步练习','观察沿线移动、停顿和重新启动的节奏。'],
+TERYL_AUSTIN_DRILL_1:['奥斯汀专项一','先看起步的方向，再数轨迹中明显的转折。可切换到专项二比较路线。'],
+TERYL_AUSTIN_DRILL_2:['奥斯汀专项二','观察变向之后的加速段，与专项一比较。仅凭位置轨迹无法还原教练的口令。'],
+W_DRILL:['W 形变向','在斜向前进和后退之间反复切换。沿着折线找出各个转向点。'],
+BACK_PEDAL_AND_REACT:['后退与反应','先后退，再根据指令改变方向。观察轨迹拐点和速度低谷是否重合。'],
+BODY_CONTROL_DRILL:['身体控制','观察路线变化时，球员怎样减速和再次提速。数据只记录位置，无法直接判断身体姿势。'],
+FOUR_BAG_AGILITY_DRILL:['四垫敏捷训练','经过一组训练垫，快速调整脚步。找出短促移动和最后冲刺的分界。'],
+FRONT_START_WAVE_DRILL_AND_LATERAL_REACTION:['正面起步与横移反应','从正面启动，随指令改变方向。比较左右摆动与最后加速的路线。'],
+PASS_RUSH_DRILL:['冲向传球者','模拟突破保护、接近四分卫。看球员从直冲转向绕行的弧线。'],
+RUN_AND_CLUB_DRILL:['跑动与拨挡','一边移动一边练习用手拨开阻挡。只能看到移动路线，看不到手部动作。'],
+RUN_THE_HOOP_DRILL:['绕圈冲刺','沿弧线快速绕行。看看弯道里速度能保持多久，在哪个位置明显减速。'],
+SHORT_ZONE_BREAKS:['短区快速切出','在短距离防守区域中改变方向，向目标位置冲出。重点看最后一段加速。'],
+SHORT_ZONE_BREAK_FLAT_WHEEL:['短区外切转纵深','先向侧面切出，再转向纵深。看弯道如何接上直线。'],
+SHORT_ZONE_BREAK_FORWARD:['短区向前切出','观察球员由调整脚步转为向前加速的时刻。'],
+SHORT_ZONE_BREAK_INSIDE:['短区向内切出','观察向场地内侧切入前的移动和减速。'],
+FOUR_BAG_SHUFFLE_DRILL:['四垫横移','连续横向移动经过训练垫。比较相邻两次转向之间跑了多远。'],
+SHUFFLE_SPRINT_AND_COD_DRILL:['横移、冲刺与变向','先横向调整，再加速冲刺并改变方向。找出最明显的速度低谷。'],
+WAVE_DRILL:['指令变向','根据指令改变方向。数一数轨迹中明显转折的次数。'],
+FIVE_YARD_WAVE_DRILL_SLIDE_AND_SHUFFLE:['五码滑步与横移','在短距离内左右调整，练习保持阻挡位置。对比各段横移距离。'],
+OL_PULL_DRILL_DEEP_SHORT_PULL_LEFT:['向左短距离绕出','从原来的阻挡位置撤出，向左移动到新位置。看起步后路线弯得有多深。'],
+OL_PULL_DRILL_FOLD_BLOCK_RIGHT:['向右绕后补位','模拟从队友身后绕到右侧阻挡。比较绕行与最后切入的方向。'],
+OL_PULL_DRILL_LONG_PULL_RIGHT:['向右长距离绕出','向右移动到较远的阻挡位置。留意最后一段路线是否拉直。'],
+PASS_PRO_MIRROR_DRILL:['传球保护镜像横移','像照镜子一样跟随对手横移，保持自己挡在传球者前面。轨迹只显示受测者。'],
+PASS_RUSH_DROP:['后撤保护','练习开球后后撤，准备应对冲传。看移动方向和停下的位置。'],
+SCREEN_DRILL:['掩护短传跑位','离开原位，到短传接球者前方准备阻挡。看短暂调整后如何加速。'],
+BLOCK_EXPLOSION:['爆发式阻挡','练习起步时快速发力阻挡。观察头几帧走了多远，速度不能直接代表撞击力度。'],
+CORNER_ROUTE:['向边角斜切','先直跑，再斜向球场边角。注意进入斜线前有没有降速。'],
+END_ZONE_FADE_RIGHT:['右侧端区外飘','朝得分区右侧边缘跑去，准备接高球。俯视图只显示水平位置。'],
+FLAT_ROUTE_LEFT:['左侧短平路线','快速向左侧边线跑出，在较浅的位置接应。看横向移动占多大比例。'],
+HOOK_ROUTE_RIGHT:['右侧回钩','先向前跑，再减速转回传球者方向。观察回钩前后位置与球的距离。'],
+IN_ROUTE_LEFT:['左侧内切','先纵向跑，再向场内转弯。找出主要的直角转向。'],
+OVER_SHOULDER_ADJUST:['过肩接球调整','边跑边调整接球位置。留意球接近时路线是否变化，图中无法看到头部朝向。'],
+WHEEL_ROUTE_LEFT:['左侧弧形上跑','先向左侧外移，再绕弯向前加速。看两段直线如何通过弧线相连。'],
+CIRCUS_ROUTE_LEFT:['左侧复合路线','依次观察几段不同方向的跑动，找出球员最后向外切出的时刻。'],
+COMEBACK_ROUTE_RIGHT:['右侧折返外切','先向前冲，再急停折回边线方向。注意速度曲线形成的低谷。'],
+CURL_ROUTE_RIGHT:['右侧卷回','向前跑出一段后减速，向内回转接应。和右侧折返外切对比最后的方向。'],
+DAGGER_ROUTE_LEFT:['左侧深内切','先向前跑出深度，再横切到场内。看转向时速度下降了多少。'],
+GO_ROUTE_RIGHT:['右侧直线深跑','沿右侧向纵深加速，准备接长传。比较它与单纯 40 码冲刺的区别。'],
+POST_CORNER_ROUTE_LEFT:['左侧先内切再外切','先斜向球场中间，再切向外侧边角。观察连续两次转向的节奏。'],
+POST_CORNER_ROUTE_RIGHT:['右侧先内切再外切','先朝场地中间斜切，再改变方向奔向外侧。看第二次变向后，球从哪里接近。'],
+RED_ZONE_FADE_RIGHT:['右侧近端区外飘','靠近得分区时沿外侧跑动，争取接球空间。留意后半段的减速。'],
+SLANT_ROUTE_LEFT:['左侧快速斜切','短距离起步后迅速斜切到场内。注意转向发生得有多早。'],
+SLOT_SAIL_ROUTE_RIGHT:['右侧内槽外切','从靠近中间的位置出发，向外侧斜切接应。观察切出后能否维持速度。'],
+SLOT_STRIKE_ROUTE_LEFT:['左侧内槽快速切入','从内侧站位出发，快速切向接球区域。看球与人的水平距离什么时候变小。'],
+SPEED_OUT_ROUTE_LEFT:['左侧高速外切','向前加速后快速转向外侧。看方向改变时是否仍保持较高速度。']};
+tips['PASS_PRO-MIRROR_DRILL']=tips.PASS_PRO_MIRROR_DRILL;tips.OVER_THE_SHOULDER_ADJUST=tips.OVER_SHOULDER_ADJUST;tips.SPEED_OUT_LEFT=tips.SPEED_OUT_ROUTE_LEFT;
+const $=id=>document.getElementById(id),set=(id,v)=>$(id).textContent=v,fmt=n=>n.toFixed(2),options=(id,items)=>$(id).replaceChildren(...items.map((s,i)=>new Option(s,i)));
+const groups=types.map(t=>{let m=new Map;for(let r of all)if(r[0]===t[0]){if(!m.has(r[1]))m.set(r[1],[]);m.get(r[1]).push(r)}
+for(let list of m.values()){const med=[...list].sort((a,b)=>a[7]-b[7])[list.length>>1][7];list.sort((a,b)=>Number(a[8]<0)-Number(b[8]<0)||Math.abs(a[7]-med)-Math.abs(b[7]-med)||b[2]-a[2])}return [...m.values()]});
+function decode(r){let bytes=Uint8Array.from(atob(r[9]),c=>c.charCodeAt(0)),v=new DataView(bytes.buffer),out=[];for(let i=0;i<v.byteLength;i+=10)out.push([0,2,4,6,8].map(j=>v.getInt16(i+j,true)/(j===8?10:100)));return out}
+function fit(data,w,h){let xs=data.map(z=>z[0]),ys=data.map(z=>z[1]),x=Math.min(...xs),y=Math.min(...ys),dx=Math.max(...xs)-x,dy=Math.max(...ys)-y,k=Math.min(w/Math.max(dx,1),h/Math.max(dy,1));return {k,x:x+dx/2,y:y+dy/2}}
+function mini(d){let p=decode(d).slice(0,d[7]),b=fit(p,34,24),points=p.map(z=>[20+(z[0]-b.x)*b.k,15-(z[1]-b.y)*b.k].join(','));return '<svg viewBox="0 0 40 30" aria-hidden="true"><polyline points="'+points.join(' ')+'" stroke="#148375" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="'+points[0].split(',')[0]+'" cy="'+points[0].split(',')[1]+'" r="2.6" fill="#163d6e"/></svg>'}
+let group,list,r,p,b,i=0,dist,peak,playing=false,raf,from,start,step=0;
+function defaultIndex(j){return Math.max(0,groups[j].findIndex(z=>z[0][1]===types[j][3]))}
+options('category',types.map((t,j)=>t[1]+' · '+groups[j].length+' 个动作'));
+types.forEach((t,j)=>{let el=document.createElement('button');el.innerHTML=mini(groups[j][defaultIndex(j)][0])+'<span>'+t[1]+'</span><small>'+groups[j].length+' 项</small>';el.onclick=()=>choose(j);$('nav').append(el)});
+function choose(j){group=groups[j];$('category').value=j;Array.from($('nav').children).forEach((e,k)=>e.setAttribute('aria-pressed',k===j));set('role',types[j][2]);options('drill',group.map((l,k)=>(k+1)+'. '+tips[l[0][1]][0]+' · '+l.length+' 次'));select(defaultIndex(j))}
+function select(k){list=group[k];$('drill').value=k;let d=list[0];set('title',tips[d[1]][0]);set('tips',tips[d[1]][1]);set('id',d[0]+' / '+d[1]);set('total',new Set(list.map(e=>e[3])).size+' 人 · '+list.length+' 次');options('attempt',list.map((e,j)=>e[2]+' 年 · 球员 '+e[3]+' · 第 '+e[4]+' 次'+(e[8]>=0?' · 有球':'')));load(0)}
+function load(k){pause();step=0;$('attempt').value=k;r=list[k];let a=decode(r);p=a.slice(0,r[7]);b=a.slice(r[7]);$('ballBox').hidden=!b.length;$('seek').max=p.length-1;dist=[0];p.slice(1).forEach(([x,y],j)=>dist.push(dist[j]+Math.hypot(x-p[j][0],y-p[j][1])));peak=Math.max(...p.map(v=>v[2]));set('peak','峰值 '+fmt(peak)+' 码/秒');set('end',((p.length-1)/10).toFixed(1)+' 秒');set('event','event_id = '+r[5]+'　·　nfl_id = '+r[3]);seek(Math.floor((p.length-1)*.42));set("play","从头播放");}
+function canvas(id){let el=$(id),w=el.clientWidth,h=el.clientHeight,d=Math.min(3,devicePixelRatio||1);if(el.width!==Math.round(w*d)||el.height!==Math.round(h*d)){el.width=Math.round(w*d);el.height=Math.round(h*d)}let c=el.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);return [c,w,h]}
+function line(c,xy,color,width,dash=[]){if(xy.length<2)return;c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.lineJoin='round';c.lineCap='round';c.beginPath();xy.forEach(([x,y],j)=>j?c.lineTo(x,y):c.moveTo(x,y));c.stroke();c.setLineDash([])}
+function dot(c,x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+function label(c,x,y,str,col='white',align='center',size=13){c.font='500 '+size+'px -apple-system, sans-serif';c.fillStyle=col;c.textAlign=align;c.fillText(str,x,y)}
+function draw(){let [c,w,h]=canvas('field'),show=b.length&&$('ball').checked,box=fit(show?p.concat(b):p,w-84,h-113),k=box.k,X=x=>w/2+(x-box.x)*k,Y=y=>h/2+6-(y-box.y)*k,to=v=>[X(v[0]),Y(v[1])],path=p.map(to),[x,y]=path[i],gold='#ffdb63';
+let grid=[.25,.5,1,2,5,10,20,50].find(g=>g*k>=25)||50;
+for(let a=Math.floor((box.x-w/k/2)/grid);X(a*grid)<w;a++){let z=X(a*grid);if(a%2===0){c.fillStyle='#ffffff07';c.fillRect(z,0,grid*k,h)}line(c,[[z,0],[z,h]],'#ffffff24',1)}
+for(let a=Math.floor((box.y-h/k)/grid);Y(a*grid)>0;a++)line(c,[[0,Y(a*grid)],[w,Y(a*grid)]],'#ffffff1a',1);
+let sc=grid*k>102?grid/2:grid;line(c,[[17,h-24],[17,h-18],[17+sc*k,h-18],[17+sc*k,h-24]],'#eafffa',1.5);label(c,26+sc*k,h-14,sc+' 码','#ddf6ed','left',12);
+if($('future').checked)line(c,path,'#d1f1efac',2.6,[5,6]);
+line(c,path.slice(0,i+1),gold,4.5);
+for(let a=10;a<=i;a+=10)dot(c,...path[a],2.5,'#fff');
+let [x0,y0]=path[0];dot(c,x0,y0,6,'white');dot(c,x0,y0,3,'#095746');label(c,x0,y0<85?y0+24:y0-13,'起点');
+if(show){let j=i-r[8],ball=b.map(to);if($('future').checked)line(c,ball,'#ffb09a99',2,[3,6]);if(j>=0)line(c,ball.slice(0,j+1),'#ff9571',3);if(b[j]){dot(c,...ball[j],7,'white');dot(c,...ball[j],5,'#ff7047');label(c,ball[j][0],ball[j][1]-14,'球')}}
+let prior=path[Math.max(0,i-2)],after=path[Math.min(path.length-1,i+2)],angle=Math.atan2(after[1]-prior[1],after[0]-prior[0]);
+if(p[i][2]>.35){c.save();c.translate(x,y);c.rotate(angle);c.fillStyle=gold;c.beginPath();c.moveTo(22,0);c.lineTo(11,-5);c.lineTo(11,5);c.fill();c.restore()}
+dot(c,x,y,16,'#ffda6344');dot(c,x,y,10,'#092f3a');dot(c,x,y,8,gold);dot(c,x,y,3,'#15384d');
+label(c,w-14,h-15,'金线 · 已跑过'+(show?'    橙线 · 球':''),'#f3fffc','right',12);
+let [q,W,H]=canvas('chart'),scale=Math.max(1,peak)*1.18,curve=p.map((v,j)=>[3+(W-6)*j/(p.length-1),H-5-(H-10)*v[2]/scale]);for(let a=1;a*10<p.length;a++){let u=curve[a*10][0];line(q,[[u,12],[u,H-4]],'#d6e0e9',1,[2,4])}
+line(q,curve,'#9fb8d1',2);line(q,curve.slice(0,i+1),'#1c62bf',3);let [u,v]=curve[i];line(q,[[u,4],[u,H-2]],'#144989',1.4);dot(q,u,v,5,'#1554b3');
+}
+function seek(n){i=Math.max(0,Math.min(p.length-1,n));$('seek').value=i;let [x,y,s,a]=p[i];set('timer',(i/10).toFixed(1)+' 秒');set('speed',fmt(s));set('frame','第 '+(i+1)+' / '+p.length+' 帧');set('length',fmt(dist[i])+' 码');set('dist',fmt(Math.hypot(x-p[0][0],y-p[0][1]))+' 码');set('pos',fmt(x)+', '+fmt(y));set('acc',fmt(a)+' 码/秒²');
+let j=i-r[8];set('readout','约 '+(s*3.29184).toFixed(1)+' 公里/时　·　'+(b.length?(b[j]?'本帧有人和球的记录':'此刻没有球的位置记录'):'本次只记录了球员')+'　·　网格按本次路径自动缩放');
+let time=new Date(Date.parse(r[6]+'Z')+i*100).toISOString().slice(0,-1);
+$('raw').innerHTML='<table><tr><th>entity_type</th><th>time</th><th>x</th><th>y</th><th>s</th><th>a</th><th>dir</th></tr>'+[p[i],b[j]].filter(Boolean).map((v,a)=>'<tr><td>'+(a?'BALL':'PLAYER')+'</td><td>'+time+'</td>'+v.map((n,k)=>'<td>'+n.toFixed(k===4?1:2)+'</td>').join('')+'</tr>').join('')+'</table>';draw()}
+function pause(){playing=false;cancelAnimationFrame(raf);set('play','▶ 播放')}
+function tick(t){if(!playing)return;let f=from+Math.floor(Math.max(0,t-start)*Number($('rate').value)/100);if(f>=p.length){if(!$('loop').checked){seek(p.length-1);pause();return}from=0;start=t;f=0}if(f!==i)seek(f);raf=requestAnimationFrame(tick)}
+function play(){if(playing){pause();return}if(i===p.length-1||step===0)seek(0);step=1;playing=true;set('play','Ⅱ 暂停');from=i;start=performance.now();raf=requestAnimationFrame(tick)}
+function move(n){pause();step=1;seek(n)}
+$('play').onclick=play;$('rate').onchange=()=>{if(playing){from=i;start=performance.now()}};$('prev').onclick=()=>move(i-1);$('plus').onclick=()=>move(i+1);$('reset').onclick=()=>move(0);
+$('seek').oninput=e=>move(+e.target.value);$('seek').onpointerdown=()=>move(i);
+function scrub(e){let rect=$('chart').getBoundingClientRect();move(Math.round((e.clientX-rect.left)/rect.width*(p.length-1)))}
+$('chart').onpointerdown=e=>{$('chart').setPointerCapture(e.pointerId);scrub(e)};$('chart').onpointermove=e=>{if($('chart').hasPointerCapture(e.pointerId))scrub(e)};
+$('category').onchange=e=>choose(+e.target.value);$('drill').onchange=e=>select(+e.target.value);$('attempt').onchange=e=>load(+e.target.value);$('next').onclick=()=>load((+$('attempt').value+1)%list.length);
+$('future').onchange=$('ball').onchange=draw;
+window.addEventListener('keydown',e=>{if(['INPUT','SELECT','SUMMARY'].includes(e.target.tagName))return;if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();play()}if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();move(i+(e.key==='ArrowLeft'?-1:1))}});
+window.onresize=draw;document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});choose(1);
+</script></body></html>

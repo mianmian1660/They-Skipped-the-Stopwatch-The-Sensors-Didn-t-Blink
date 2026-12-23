@@ -1,0 +1,21 @@
+# 原始数据、本地预测、模型权重与历史探索归档（绝不上传 GitHub）
+data/
+archive_local/
+*.pt
+*.pth
+*.ckpt
+*.npz
+
+# 本地环境与缓存
+.DS_Store
+.venv/
+.ruff_cache/
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+kaggle.json
+
+# 本地生成的交互式页面含比赛数据，可由 report/ 重建到 views/
+views/

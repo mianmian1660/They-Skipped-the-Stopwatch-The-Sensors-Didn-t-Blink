@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>从一次接球读懂 NFL 数据</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;background:#f5f8fb;color:#122c43;font:16px/1.8 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;--blue:#1857bb;--sub:#50657b;--line:#d4dfe8;--green:#08735b}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}header,footer{background:#102c44;color:white}nav,section,footer>div{max-width:1240px;margin:auto;padding:0 42px}nav,nav>div,footer>div,.line{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}nav{min-height:72px}nav a,footer a{color:white;font-size:14px}nav b{display:flex;align-items:center;gap:12px;font-size:17px}section{padding-block:64px;border-bottom:1px solid var(--line)}.intro{display:grid;grid-template-columns:4fr 6fr;gap:5%;align-items:center;padding-block:52px}h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(34px,3.65vw,52px);line-height:1.28;letter-spacing:-.04em;margin:12px 0 24px}h2{font-size:clamp(26px,3vw,36px);line-height:1.4;letter-spacing:-.03em}h3{font-size:20px;margin-bottom:8px}p{max-width:46em;color:var(--sub);margin:12px 0}strong{color:#122c43}.intro p{font-size:17px}.eyebrow{font-weight:650;font-size:14px;color:var(--green)}.score{background:#102c44;color:white;padding:10px 19px;font-size:14px;gap:4px}.field{border-radius:16px;overflow:hidden;background:#09634f;box-shadow:0 12px 26px #0c31421c}svg{display:block;width:100%;height:auto}nav svg{width:42px}button,select,input{font:inherit;color:inherit}button,select{cursor:pointer}button,input,select{border:1px solid #c8d7e3;background:white;border-radius:8px;padding:7px 14px;font-size:15px}button:hover{border-color:var(--blue)}button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}:focus-visible{outline:3px solid #ed9920;outline-offset:2px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:26px 0 15px}.steps button{padding:9px 0;font-weight:600}.steps small{display:block;font-weight:400}#story{min-height:92px;font-size:16px;color:#19394e}small,figcaption,.muted{font-size:14px;color:var(--sub)}button small{color:inherit;font-size:12px}figcaption{padding-top:12px}code,.num,td{font-variant-numeric:tabular-nums}code{font:14px ui-monospace,Menlo,monospace;color:#1857a1;overflow-wrap:anywhere}details{margin-top:18px}summary{cursor:pointer;color:var(--blue);font-weight:600}details p{font-size:15px!important}.cols{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin-top:30px}.paper{background:white;border:1px solid var(--line);border-radius:14px;padding:26px;margin-top:24px;min-width:0}.paper h3{margin-top:0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px;white-space:nowrap}td,th{padding:12px 13px;border-bottom:1px solid #e0e8ef}th{color:#486177;background:#edf3f8}tbody tr:hover{background:#f1f8ff}.focus{background:#e4f3ff}#row td,#row th{padding:9px;font-size:13px}.tip{border-left:4px solid #139179;padding-left:16px;margin:22px 0;color:#294a5b}.bar{height:12px;background:#e3ebf2;border-radius:3px;overflow:hidden}.bar i{background:#08836a;display:block;height:100%}.stat{display:grid;grid-template-columns:104px 1fr 90px;gap:12px;align-items:center;font-size:14px;margin:14px 0}.stat b{text-align:right}.controls{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.controls button{font-size:14px}.annotation{background:#e8f1fe;padding:14px 20px;border-radius:8px;color:#184b94;font-size:15px}.big{font-size:40px;letter-spacing:-.04em;font-weight:700;color:#1554ab}.legend{font-size:14px;color:var(--sub)}#dictionary{max-height:560px}#dictionary th{position:sticky;top:0}#dictionary td:first-child{font-family:monospace;color:#1857a1}footer>div{padding-block:30px}footer div div{display:flex;gap:18px;flex-wrap:wrap}#pitch{font-family:Arial,"PingFang SC",sans-serif}.flow{display:flex;align-items:center;gap:18px;margin:20px 0}.flow>b{font-size:24px}.flow div{flex:1;padding:16px;background:#eff5f9;border-radius:10px}.flow strong,.flow small{display:block}.flow strong{font-size:24px;color:#104d86}.flow div:last-child{background:#ddf3eb}.flow div:last-child strong{color:var(--green)}#scatter circle{cursor:crosshair}.snug{margin-top:8px}#source{max-width:100%}section>p{font-size:17px}#pitch text{paint-order:stroke;stroke-linejoin:round}
+@media(max-width:900px){.intro,.cols{grid-template-columns:1fr;gap:22px}nav,section,footer>div{padding-inline:22px}nav{padding-block:15px;gap:10px}section,.intro{padding-block:36px}nav>div{gap:14px}#story{min-height:0}.paper{padding:16px}.cols .paper{margin-top:0}.flow{gap:8px}.flow div{padding:10px}.flow strong{font-size:20px}.score{font-size:12px}.stat{grid-template-columns:90px 1fr 80px;gap:7px}.cols>*{min-width:0}.intro>*{min-width:0}#query{width:100%}h1{font-size:clamp(31px,7.5vw,44px)}.intro p{font-size:16px}nav a{font-size:13px}.flow small{font-size:12px}.controls button{padding:6px 10px}}
+</style>
+<header><nav><b><svg viewBox="0 0 48 36" aria-hidden="true"><g transform="rotate(-31 24 18)"><path fill="#ffda68" d="M1 18 Q24 -9 47 18 Q24 45 1 18"/><path stroke="#102c44" stroke-width="2" fill="none" d="M10 9v18M38 9v18M16 18h16M20 14v8M24 14v8M28 14v8"/></g></svg>NFL 数据入门</b><div><a href="#play">看懂回合</a><a href="#links">连接数据</a><a href="02_Combine.html">体测轨迹</a><a href="03_Game.html">比赛回合</a><a href="#compare">比较球员</a><a href="#topics">选题</a><a href="#dict">查字段</a></div></nav></header>
+<main><section class="intro" id="play"><div>
+<div class="eyebrow">NFL Big Data Bowl 2027</div>
+<h1>体测跑得快，<br>比赛也跑得快吗？</h1>
+<p>这场比赛，进攻方要把球往右推进。<strong>拉希·赖斯（Rashee Rice）</strong>是外接手，负责跑到能接球的位置。图里只画了他一个人的路线。</p>
+<p>从开球到这次进攻结束，叫一个<strong>回合</strong>。选一个时刻，看看数据记下了什么。</p>
+<div id="steps" class="steps"></div><div id="snapshot" style="font-size:14px;color:#08735b;font-weight:600"></div><p id="story" aria-live="polite"></p>
+<details><summary>为什么地上有一条黄线？</summary><p>进攻方通常有 4 次机会向前推进 10 码，达到目标就能获得新的一组机会。1 码约等于 0.91 米。这次从己方 18 码线开始，黄线画在 28 码处。球员跑过黄线时，球也得跟着推进才算数。</p></details>
+</div><figure><div class="field"><div class="score line"><b>堪萨斯城 7　:　7 底特律</b><span>2023 常规赛　第二节 02:02</span></div><svg id="pitch" viewBox="0 0 630 452" role="img" aria-label="赖斯真实跑动路线，白线接球前，黄色接球后"></svg></div><figcaption>白线是接球前的跑动，金线是接球后的跑动。橙色圆点对应下方选中的一行数据。球场仅显示局部，虚线是推进目标。</figcaption></figure></section>
+<section><h2>图上的一个点，就是表里的一行</h2><p>传感器每秒记录 10 次。左右拖动时间轴，观察同一名球员的坐标和速度如何变化。这里的时间从开球开始算。</p>
+<div class="paper"><div class="line"><b id="time"></b><span class="legend" id="speed"></span></div>
+<svg id="curve" viewBox="0 0 880 152" aria-label="开球到擒抱的速度变化曲线"></svg><input style="width:100%;accent-color:#1857bb;padding:0;margin:0" id="slider" type="range" min="0" value="55" aria-label="从开球起的帧序号"><div class="line muted"><span>开球　0 秒</span><span>被拦下　7.7 秒</span></div><p><code>game_tracking_2023.csv</code>　当前帧与相邻记录</p><div class="scroll" id="row"></div><small>time 是原始时间戳。x、y 是球场坐标，单位为码。s 是速度。event 只在发生关键事件时标记，空白时球员仍在跑动。</small></div>
+<div class="cols"><div><h3>这次进攻到底走了多远？</h3><div class="flow"><div><small>传球推进</small><strong>10 码</strong></div><b>+</b><div><small>接球后推进</small><strong>15 码</strong></div><b>=</b><div><small>总推进</small><strong>25 码</strong></div></div></div><div><h3>为什么不直接量曲线长度？</h3><p>赖斯还横着跑了很远。比赛看的是球向前推进多少，从己方 18 码线推进到 43 码线。回合表记录的 <code>rec_yards</code> 已经包含 <code>yards_after_catch</code>，不能再加一次。</p></div></div>
+</section>
+<section id="links"><h2>怎么找到他参加体测时的数据？</h2><p>球员进入 NFL 前，会参加一系列测试，统称 Combine。赖斯在 40 码直线冲刺中用了 <strong>4.51 秒</strong>。要把这次体测和刚才的比赛连起来，先认准他的球员编号 <code>55920</code>。</p>
+<div class="paper scroll"><table><thead><tr><th>想找什么</th><th>去哪个文件</th><th>用哪些编号筛选</th><th>实际记录</th></tr></thead><tbody>
+<tr><td>他是谁</td><td>players.csv</td><td>球员 55920</td><td>WR 外接手，2023 年入选</td></tr>
+<tr><td>体测成绩</td><td>combine_results.csv</td><td>球员 55920</td><td>forty = 4.51 秒</td></tr>
+<tr><td>冲刺过程</td><td>combine_tracking.csv</td><td>球员 55920 ＋ 40 码跑 ＋ PLAYER</td><td>2 次尝试，共 97 帧</td></tr>
+<tr><td>哪一场比赛</td><td>games.csv</td><td>比赛 2023090700</td><td>2023 赛季，第 1 周</td></tr>
+<tr><td>回合结果</td><td>player_play.csv</td><td>比赛 2023090700 ＋ 回合 1563 ＋ 球员 55920</td><td>接球推进 25 码</td></tr>
+<tr><td>怎么跑出来的</td><td>game_tracking_2023.csv</td><td>同上三个编号，再按 time 排序</td><td id="nframes"></td></tr></tbody></table></div>
+<p class="tip">三个编号分别叫 <code>game_id</code>、<code>play_id</code>、<code>nfl_id</code>。只用球员编号连接两张轨迹表，会把每一次体测的每一帧与他所有比赛的每一帧相配。应该先分别算出每个人的指标，再按人比较。</p>
+<div class="cols"><div><h3>同一个人的两次冲刺</h3><svg viewBox="0 0 480 224" id="dash"></svg><small>横轴从各自记录首帧开始，未与官方计时起点对齐。纵轴为速度（码/秒）。仅保留跟踪对象为球员的记录，排除了球本身。</small></div>
+<div><h3>怎样把上百行变成一个数？</h3><p>把一次跑动的速度从小到大排列，取排在约 95% 位置的值（P95）。它代表这次跑动中较快的速度，受单帧异常值的影响比最高速度小。</p><p>赖斯两次冲刺中，较高的 P95 是 <strong>10.92 码/秒</strong>。再看新秀赛季的 368 个合格回合，逐次算 P95，取中间值是 <strong>6.42 码/秒</strong>。比赛中有停顿和转向，两种场景的速度不能直接当作能力差距。</p></div></div></section>
+<section id="compare"><h2>把赖斯放回人群里看</h2><p>每个点是一名球员。越往右，体测冲刺越快。越往上，比赛中通常跑得越快。先看所有人，再点「外接手」，看看趋势变了多少。</p>
+<div class="paper"><div class="controls snug" id="groups"></div><div class="cols" style="grid-template-columns:minmax(0,1fr)" id="plotgrid"><div><svg viewBox="0 0 560 335" id="scatter" role="img" aria-label="体测冲刺与比赛速度散点图"></svg><div class="annotation" id="point"></div></div><div><div class="muted">体测与比赛速度的秩相关</div><div class="big" id="rho"></div><b id="count"></b><p id="explain"></p><small>这个数在 −1 到 1 之间。接近 1，表示两次排名很相似。接近 0，说明仅凭一次排名不容易推断另一次。它不是预测准确率，也不能说明因果。</small></div></div></div>
+<details><summary>为什么只有 289 人？“合格回合”怎么算？</summary><p>510 人都有体测轨迹，401 人有常规赛轨迹。进一步要求有 40 码官方成绩和该项目的球员轨迹，并且在入选当年的常规赛至少有 20 个能同时匹配回合表与轨迹表、未标记为因处罚取消的回合，剩下 289 人。速度使用整个回合记录，包含开球前的帧。</p></details>
+</section>
+<section id="topics"><h2>先数一数，有多少人能研究？</h2><div class="cols"><div><h3>哪些测试缺数据？</h3><p>绿色表示有成绩的人。比如折返跑用来观察急停和转向，只有部分球员留下成绩。缺失不能当成零秒。</p><div id="missing"></div><small>按 510 人计算。这里统计官方成绩，传感器轨迹的覆盖范围会不同。</small></div>
+<div><h3>选题还能用多少人？</h3><p>一场只跑过几次，表现可能很偶然。提高每人最低回合数，看看有多少人还满足条件。</p><div class="controls" id="cuts"></div><div id="bars"></div></div></div>
+<p class="tip" id="suggest"></p>
+<details><summary>外接手、锋线和防守后卫分别做什么？</summary><p>WR 外接手跑路线接球。分离距离指传球出手时他与防守者的距离。OL 进攻锋线保护传球者，关心有没有让对手形成压力。DL 防守锋线尝试突破保护，关心开球后启动有多快。DB 防守后卫负责盯人或守区域，研究时需要先知道他的任务。</p><p>选题图按相应体测项目有轨迹、比赛指标有值统计。WR 需有跑动路线，DB 排除无职责记录。各组可以重叠。具体筛选代码见 Notebook 第 5 节。</p></details>
+</section>
+<section id="dict"><h2>查一个字段</h2><p>9 张表的中文词典。输入「速度」「接球」或原始列名，点开字段可看数值范围。橙色表示该列在整张表中的缺失比例。</p>
+<div class="line"><select id="source" aria-label="选择数据表"></select><input type="search" id="query" placeholder="搜索中文或英文列名" aria-label="搜索字段"></div>
+<p id="hits" class="muted"></p><div id="dictionary" class="scroll"></div><p class="tip">回合表中，接球码数为空可能是这名球员没承担接球任务。体测表中，某项成绩为空则可能是没有参加或没有记录。解释缺失之前，先问这个字段是否适用于这条记录。</p></section></main>
+<footer><div><b>NFL Big Data Bowl 2027</b><div><a href="01_EDA_full.html">完整统计报告</a><a href="01_EDA.ipynb">分析 Notebook</a><a href="https://www.kaggle.com/competitions/nfl-big-data-bowl-2027/data">官方数据字典</a><a href="#play">回到开头 ↑</a></div></div></footer>
+<style>@media(min-width:901px){#plotgrid{grid-template-columns:1.8fr 1fr!important}}#dictionary details{margin:0}#dictionary summary{font-weight:500}#dictionary small{white-space:normal}#dictionary td{vertical-align:top}</style>
+<script>
+const D=__DATA__, $=s=>document.getElementById(s),put=(s,h)=>$(s).innerHTML=h,txt=(s,h)=>$(s).textContent=h;
+function buttons(id,names,fn,start=0){let host=$(id);host.innerHTML='';names.forEach((name,i)=>{let b=document.createElement('button');b.innerHTML=name;b.onclick=()=>{mark(id,i);fn(i)};host.append(b)});host.children[start].click()}
+function mark(id,i){Array.from($(id).children).forEach((b,j)=>b.setAttribute('aria-pressed',i===j))}
+const L=(x,y,u,v,c,w=1,d='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+d+'"/>',
+T=(x,y,t,c='#4b6277',a='middle',z=13)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" fill="'+c+'" font-size="'+z+'">'+t+'</text>',
+P=(pts,c,w)=>'<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round"/>',
+C=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+const full=D.track,at=e=>full.findIndex(r=>r[4]===e),offset=at('ball_snap'),F=full.slice(offset,at('tackle')+1),keys=['ball_snap','pass_forward','pass_outcome_caught','tackle'].map(e=>at(e)-offset),names=['开球','出手','接球','被拦下'],xy=r=>[(r[1]-10)*12+14,430-r[2]*12],pts=F.map(r=>xy(r).join(',')),gold='#ffda68',white='#fff',blue='#1857bb';
+txt('nframes',full.length+' 帧，图中截取开球至被拦下');$('slider').max=F.length-1;
+let pitch='<rect width="630" height="452" fill="#09644f"/>';
+for(let i=0;i<=50;i++){let x=14+i*12;if(i%10===0){pitch+='<rect x="'+x+'" width="60" height="430" fill="#ffffff" opacity=".042"/>';if(i)pitch+=T(x-8,267,i,'#ffffff80','end',27)}
+if(!(i%5))pitch+=L(x,0,x,430,'#ffffff52',1.5);
+for(let y of [6,193,221,412])pitch+=L(x,y,x,y+7,'#ffffff80')}
+pitch+=L(0,430,630,430,white,4)+L(230,0,230,430,'#8de3fa',2)+L(350,0,350,430,gold,2,'8 6')+T(24,40,'进攻方向　⟶',white,'start',17)+T(215,393,'起攻线','#bbecff','end',16)+T(337,393,'目标线',gold,'end',16)+P(pts.slice(0,56),white,5)+P(pts.slice(55),gold,5);
+keys.forEach((k,i)=>{let [x,y]=xy(F[k]);pitch+=C(x,y,7,'#102c44')+C(x,y,4,white)+T(x+[23,23,23,12][i],y+[5,0,0,-24][i],names[i],white,'start',17).replace('<text','<text stroke="#09644f" stroke-width="5"')});
+const stories=['球从己方 18 码线开出。赖斯在球的后方起跑，先向前，再横穿球场，准备接球。','四分卫，也就是负责传球的人，把球抛出。赖斯此时与防守者相距约 3.06 码，球还在空中。','赖斯接住了球，此刻速度是 7.60 码/秒。他接下来又帮球队向前推进了 15 码。','防守者把赖斯拦下，这次进攻结束。球队一共推进了 25 码，超过了黄线标出的 10 码目标。'];
+function frame(i){let r=F[i],[x,y]=xy(r),k=keys.indexOf(i),t=(i/10).toFixed(1);$('slider').value=i;mark('steps',k);
+put('pitch',pitch+'<circle cx="'+x+'" cy="'+y+'" r="15" fill="#ff8253" stroke="white" stroke-width="3"/>'+C(x,y,4,'white'));
+txt('snapshot','当前帧　x = '+r[1].toFixed(2)+'　 y = '+r[2].toFixed(2)+'　 s = '+r[3].toFixed(2)+' 码/秒');txt('story',k>=0?stories[k]:'开球后 '+t+' 秒，赖斯正以 '+r[3].toFixed(2)+' 码/秒的速度移动。');
+txt('time','开球后 '+t+' 秒');txt('speed',r[3].toFixed(2)+' 码/秒　≈ '+(r[3]*3.29184).toFixed(1)+' 公里/时');
+let X=j=>10+860*j/77,Y=v=>139-13*v;
+put('curve',[0,4,8].map(v=>L(10,Y(v),870,Y(v),'#d4dfe8')+T(10,Y(v)-5,v+' 码/秒','#486177','start')).join('')+P(F.map((z,j)=>X(j)+','+Y(z[3])),blue,3)+L(X(i),8,X(i),140,'#dd7645',2,'4 3')+C(X(i),Y(r[3]),6,'#d85623'));
+put('row','<table><thead><tr><th>时间 time</th><th>横坐标 x</th><th>纵坐标 y</th><th>速度 s</th><th>事件 event</th></tr></thead><tbody>'+full.slice(offset+i-1,offset+i+2).map((z,j)=>'<tr class="'+(j===1?'focus':'')+'">'+z.map(v=>'<td>'+(v??'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table>')}
+$('slider').oninput=e=>frame(+e.target.value);buttons('steps',names.map((s,i)=>s+'<small>'+(keys[i]/10).toFixed(1)+' 秒</small>'),j=>frame(keys[j]),2);
+let dash=[0,4,8,12].map(v=>L(32,192-v*14,465,192-v*14,'#d4dfe8')+T(16,197-v*14,v)).join('');
+for(let i=0;i<=5;i++)dash+=T(32+i*81,216,i+' 秒');
+[...new Set(D.dash.map(r=>r[0]))].forEach((id,j)=>{let col=j?'#078269':blue;dash+=P(D.dash.filter(r=>r[0]===id).map((r,i)=>(32+i*8.1)+','+(192-r[1]*14)),col,3)+T(65+j*100,50,'第 '+(j+1)+' 条记录',col,'start',14)});put('dash',dash);
+function plot(i){let data=D.points.filter(r=>!i||r[1]===['','WR','CB','G'][i]);txt('rho',['0.78','0.49','−0.15','0.15'][i]);txt('count',data.length+' 名球员');txt('explain',['所有位置混在一起，体测和比赛速度的排名很相似。可不同位置的任务不同。试试只看外接手。','外接手需要跑动接球。同位置内仍有一定关系，但远没有所有人混在一起时那么强。','角卫负责防守接球手，要根据对方的动作改变方向。这组样本中关系很弱，不能断言体测越快，比赛越慢。','护锋负责阻挡对手，通常不需要长距离冲刺。这个样本里，冲刺排名和比赛速度排名关系很弱。'][i]);
+let X=x=>56+(x-8)*122,Y=y=>290-(y-1)*31,h=T(52,18,'比赛速度（码/秒）','#304d69','start',15)+T(545,331,'体测速度（码/秒）','#304d69','end',15);
+for(let j=2;j<=9;j++)h+=L(54,Y(j),546,Y(j),'#e0e7ee')+T(38,Y(j)+4,j);
+for(let j=8;j<=12;j++)h+=T(X(j),307,j);
+let dot=r=>C(X(r[3]),Y(r[4]),4.6,'#1375b8ad');put('scatter',h+data.map(dot).join('')+'<g id="picked"></g>');
+function pick(r){put('picked',C(X(r[3]),Y(r[4]),8,'#fff')+C(X(r[3]),Y(r[4]),6,'#df5723'));txt('point',r[6]+' · '+r[1]+'　体测 '+r[3].toFixed(2)+'　比赛 '+r[4].toFixed(2)+'　'+r[5]+' 回合')}
+pick(data.find(r=>r[0]===55920)||data[0]);$('scatter').querySelectorAll(':scope > circle').forEach((el,k)=>{el.onmouseenter=el.onclick=()=>pick(data[k])})}
+buttons('groups',['所有位置','外接手 WR','角卫 CB','护锋 G'],plot);
+function bar(s,n,total){return '<div class="stat"><span>'+s+'</span><div class="bar"><i style="width:'+n/total*100+'%"></i></div><b>'+n+' / '+total+'</b></div>'}
+put('missing',['40 码跑','折返跑','三锥绕桩','垂直跳','卧推'].map((s,j)=>bar(s,D.people.filter(r=>typeof r[[1,4,3,5,6][j]]==='number').length,510)).join(''));
+buttons('cuts',[1,20,50,100].map(x=>'≥ '+x+' 回合'),j=>{put('bars',['40 码与速度','折返与速度','WR 分离距离','OL 允许施压','DL 启动','DB 防守跑动'].map((s,i)=>bar(s,D.sample[i][j],510)).join(''));txt('suggest','如果你对赖斯的故事感兴趣，可以研究外接手在体测中变向后加速越快，传球出手时是否越能甩开防守者。按当前门槛，可用 '+D.sample[2][j]+' 人。再细分训练动作和比赛路线，人数还会减少。')},1);
+const labels={players:'球员档案',combine_results:'体测成绩',combine_tracking:'体测轨迹',games:'比赛信息',player_play:'球员回合',player_career_successes:'累计出场与荣誉',game_tracking_2023:'2023 比赛轨迹',game_tracking_2024:'2024 比赛轨迹',game_tracking_2025:'2025 比赛轨迹'};
+put('source','<option value="">全部 9 张表</option>'+Object.entries(labels).map(([k,v])=>'<option value="'+k+'">'+v+' · '+k+'</option>').join(''));
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function search(){let q=$('query').value.trim().toLowerCase(),src=$('source').value,rows=[];
+for(let t of Object.keys(labels)){if(src&&src!==t)continue;let [n,cols]=D.source[t];for(let [name,title,type,num,p,lo,hi,quant] of cols){if(!(name+title).toLowerCase().includes(q))continue;
+rows.push('<tr><td><details><summary>'+esc(name)+'</summary><small>'+type+'<br>范围 '+esc(lo)+' 至 '+esc(hi)+'<br>P05 / 中位数 / P95　'+esc(quant)+'</small></details></td><td>'+title+'</td><td>'+labels[t]+'</td><td>'+num.toLocaleString()+' / '+n.toLocaleString()+'</td><td style="background:linear-gradient(to right,#ffd9bf '+p+'%,transparent '+p+'%)">'+p.toFixed(2)+'%</td></tr>')}}
+txt('hits',rows.length+' 个匹配字段，跨赛季同名字段分开统计。');put('dictionary',rows.length?'<table><thead><tr><th>字段名</th><th>含义</th><th>数据表</th><th>缺失行 / 总行</th><th>缺失率</th></tr></thead><tbody>'+rows.join('')+'</tbody></table>':'没有匹配项。试试切换到全部表或缩短关键词。')}
+$('query').oninput=$('source').onchange=search;search()
+</script></html>
